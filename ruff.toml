@@ -1,0 +1,10 @@
+line-length = 120
+extend-exclude = ["vendor"]
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+
+[lint.per-file-ignores]
+# Kept as they are in the Hermes plugin, so the two stay easy to compare.
+"art98_mcp/combine.py" = ["B904"]
+"art98_mcp/desk.py" = ["E741"]

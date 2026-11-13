@@ -1,0 +1,12 @@
+{
+  "name": "art98-local",
+  "owner": { "name": "StanLukuvka" },
+  "description": "This folder as a one-plugin marketplace, for installing the art98 plugin from a local checkout.",
+  "plugins": [
+    {
+      "name": "art98",
+      "source": "./",
+      "description": "Drive a real Windows 98 SE VM through art98, and render scene scripts to video."
+    }
+  ]
+}

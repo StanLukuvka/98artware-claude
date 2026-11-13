@@ -1,0 +1,18 @@
+{
+  "description": "art98: every art98_render that would run Python shows the scripts and their sha256 in the approval prompt, and gets a one-time approval bound to that content.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_art98_art98__art98_render",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/render_gate.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

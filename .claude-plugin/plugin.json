@@ -1,0 +1,64 @@
+{
+  "name": "art98",
+  "displayName": "art98 (Windows 98)",
+  "version": "0.1.0",
+  "description": "Drive a real Windows 98 SE VM through art98: screenshots, pointer, keys, Win32 calls, and scene scripts rendered to video, each render approved by you.",
+  "author": { "name": "StanLukuvka" },
+  "license": "MIT",
+  "homepage": "https://github.com/StanLukuvka/98artware-claude",
+  "repository": "https://github.com/StanLukuvka/98artware-claude",
+  "keywords": ["windows98", "retro", "video", "animation", "vm"],
+  "userConfig": {
+    "backend": {
+      "type": "string",
+      "title": "Backend",
+      "description": "Which Windows 98 the tools drive: drive is the real VM, stub and demo are stand-ins.",
+      "options": ["stub", "demo", "drive"],
+      "default": "stub"
+    },
+    "screenshot_after": {
+      "type": "boolean",
+      "title": "Screenshot after actions",
+      "description": "Default when the agent doesn't say.",
+      "default": true
+    },
+    "allow_win32": {
+      "type": "boolean",
+      "title": "Allow art98_win32",
+      "description": "Lets the agent call Win32 functions in the guest directly.",
+      "default": false
+    },
+    "allow_render": {
+      "type": "boolean",
+      "title": "Allow art98_render",
+      "description": "Lets the agent render its scene scripts. A render runs the script as Python on this machine, outside Claude Code's sandbox, and you approve each render (see the README).",
+      "default": false
+    },
+    "record_fps": {
+      "type": "number",
+      "title": "Recording frame rate",
+      "description": "Frames per second for videos art98_combine writes, 1 to 60.",
+      "min": 1,
+      "max": 60,
+      "default": 30
+    },
+    "client_folder": {
+      "type": "directory",
+      "title": "Client folder",
+      "description": "The folder holding the client art98.toml that says where the VM's control API is. Needed by the drive backend. Never the 98artware work/ folder.",
+      "default": ""
+    },
+    "guest_build": {
+      "type": "directory",
+      "title": "Guest programs",
+      "description": "98artware/guest/build (view.exe and the like), for scenes that show pictures.",
+      "default": ""
+    },
+    "vm_token": {
+      "type": "string",
+      "title": "VM token",
+      "description": "The art98 VM's token (the contents of its vm.token on this machine). Needed by the drive backend. Kept in the system's credential store.",
+      "sensitive": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "art98": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/server.py"],
+      "env": {
+        "ART98_BACKEND": "${user_config.backend}",
+        "ART98_SCREENSHOT_AFTER": "${user_config.screenshot_after}",
+        "ART98_ALLOW_WIN32": "${user_config.allow_win32}",
+        "ART98_ALLOW_RENDER": "${user_config.allow_render}",
+        "ART98_RECORD_FPS": "${user_config.record_fps}",
+        "ART98_CLIENT": "${user_config.client_folder}",
+        "ART98_GUEST_BUILD": "${user_config.guest_build}",
+        "ART98_VM_TOKEN": "${user_config.vm_token}"
+      }
+    }
+  }
+}

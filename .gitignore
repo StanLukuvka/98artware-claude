@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+# The plugin's files live in Claude Code's plugin data (~/.claude/plugins/data/), not here.
+# These are left over from running it outside Claude Code (ART98_DATA and CLAUDE_PLUGIN_DATA
+# unset): never commit them.
+recordings/
+animations/
+screenshots/
+history.jsonl
+.activity.json
+.approvals/
+.run-*/
+# states/ ships starter files (copied to the data folder on first use).
+states/*
+!states/*.json
+*.exe
