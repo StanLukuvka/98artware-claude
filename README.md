@@ -18,7 +18,8 @@ It is the twin of the [Hermes plugin](https://github.com/StanLukuvka/98artware-h
   [Which art98 it uses](#which-art98-it-uses) before you clone.
 - `ffmpeg` on `PATH`, to join videos.
 
-You can try the plugin without any VM: the `stub` and `demo` backends are stand-ins.
+You can look round the plugin without any VM: the `stub` and `demo` backends are stand-ins. They
+do not click or type anything.
 
 ## Quick start
 
@@ -36,8 +37,10 @@ claude plugin install art98@art98-local
 Inside Claude Code, the same two steps are `/plugin marketplace add StanLukuvka/98artware-claude`
 and `/plugin install art98@art98-local`.
 
-**2. Fill in the options** when Claude Code asks. To try it without a VM, set `backend` to `demo`
-and leave the rest empty.
+**2. Fill in the options** when Claude Code asks. To look round without a VM, set `backend` to
+`demo` and leave the rest empty. The status then says a VM is running and screenshots show a plain
+teal screen. Only those two are faked: click, type and the other actions still answer
+`not_connected` until you connect the real VM.
 
 **3. Restart Claude Code.** `/mcp` should list `plugin:art98:art98`.
 
@@ -55,15 +58,23 @@ claude --plugin-dir /path/to/checkout
 Set `backend` to `drive`. The plugin then talks to the VM that art98 runs. Claude Code runs on
 the same machine as the VM, so no ports need forwarding.
 
-1. Get art98 at the right commit and install Windows, following the
-   [98artware quick start](https://github.com/StanLukuvka/98artware#try-it). You need your own
-   Windows 98 SE disc and key.
+1. Get art98 at the right commit and install Windows, following
+   [that commit's quick start](https://github.com/StanLukuvka/98artware/tree/94f0fd3#from-nothing-to-a-video). You need your own Windows 98 SE disc and key.
 2. Keep the VM's settings in a folder of their own, not in the 98artware checkout. Put an
-   `art98.toml` there with `[vm] work = "/path/to/98artware/work"` and a `token_file` outside
-   that `work/` folder. art98's
-   [configuration page](https://github.com/StanLukuvka/98artware/blob/dev/docs/setup/config.md)
-   explains each key.
-3. Run `art98 vm start` from that folder.
+   `art98.toml` there:
+
+   ```toml
+   [vm]
+   work       = "/path/to/98artware/work"   # where art98 installed Windows
+   token_file = "vm.token"                  # kept in this folder, outside work/
+   ```
+
+   art98's [configuration page](https://github.com/StanLukuvka/98artware/blob/94f0fd3/docs/setup/config.md) explains each key.
+3. Start the VM from that folder. `art98` is not on `PATH`; it runs from the checkout:
+
+   ```bash
+   uv run --project /path/to/98artware art98 vm start
+   ```
 4. In the plugin's options, set `client_folder` to that same folder, `guest_build` to
    `98artware/guest/build`, and paste the token file's contents into `vm_token`.
 
@@ -131,6 +142,11 @@ git checkout 94f0fd3
 
 That is older than art98's current release, and its docs describe features this copy does not
 have. `vendor/VENDORED.md` names the commit, and the `art98_status` tool reports it.
+
+The links to art98 in this README go to that commit's pages, not to today's. Other tools in the
+family, such as the Artware98 Crew app, need current art98, so they cannot share a checkout with
+this plugin: keep a second clone for them.
+
 [Development](docs/development.md#updating-the-bundled-art98) says how to bundle a newer one.
 
 ## The art98 family
@@ -140,7 +156,7 @@ have. `vendor/VENDORED.md` names the commit, and the `art98_status` tool reports
 | Repository | What it is |
 | --- | --- |
 | [98artware](https://github.com/StanLukuvka/98artware) | art98 itself: the library, the `art98` command, the VM and the scene docs. Start here. |
-| [98artware-server](https://github.com/StanLukuvka/98artware-server) | A render server. Send a scene file over HTTP and get an MP4 back, with no VM on your own machine. |
+| [98artware-server](https://github.com/StanLukuvka/98artware-server) | A render server. Whoever hosts it runs the VM; everyone else sends a scene file over HTTP and gets an MP4 back, with no VM of their own. |
 | [98artware-kirocrew](https://github.com/StanLukuvka/98artware-kirocrew) | Artware98, a Kiro Crew app. Agents see and drive the desktop, keep scenes in git and render them. |
 | [98artware-hermes](https://github.com/StanLukuvka/98artware-hermes) | A plugin for the Hermes agent: tools to drive the desktop and render scenes, a dashboard tab with a live view, and a scene-writing skill. |
 | **98artware-claude** (this one) | A plugin for Claude Code with the same tools as the Hermes plugin. |
@@ -151,12 +167,18 @@ have. `vendor/VENDORED.md` names the commit, and the `art98_status` tool reports
 | --- | --- |
 | Know everything the plugin reads, writes and runs | [Requirements and behaviour](docs/security.md) |
 | Find your way round the code, run the tests, or update the bundled art98 | [Development](docs/development.md) |
-| Write a scene | art98's [tutorial](https://github.com/StanLukuvka/98artware/blob/dev/docs/scenes/tutorial.md) |
+| Write a scene | art98's [tutorial at the bundled commit](https://github.com/StanLukuvka/98artware/blob/94f0fd3/docs/scenes/tutorial.md) |
 
 ## Status
 
-The plugin is version 0.1.0. It works with the real VM through the `drive` backend. `set_state`
-and `record` on the real backend are not built yet.
+The plugin is version 0.1.0.
+
+- The 13 tools work with the real VM through the `drive` backend.
+- Two more tools, `set_state` and `record`, are not available yet: the real backend cannot do
+  them.
+- It bundles art98 0.1.0, so scenes cannot use what art98 added later, such as `Desktop`
+  options, `BigText`, `Hop` and `Shake`.
+- Linux only. The VM and Claude Code must be on the same PC.
 
 ## Licence
 

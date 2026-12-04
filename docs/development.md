@@ -74,4 +74,4 @@ read. Keep it at the commit the VM runs and, ideally, the one the Hermes plugin 
 
 ## Not built yet
 
-- `set_state` and `record` on the real backend, once DriveDesk can do them (as in the Hermes plugin).
+- `set_state` and `record` on the real backend, once DriveDesk can do them. The Hermes plugin lacks them too.
